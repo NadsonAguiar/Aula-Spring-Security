@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres_security
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: tutorialseguranca
+    volumes:
+      - postgres_data:/var/lib/postgres/17/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:

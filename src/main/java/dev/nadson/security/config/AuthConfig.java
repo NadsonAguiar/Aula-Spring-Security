@@ -19,7 +19,7 @@ public class AuthConfig implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        //
+        // Quando a gente recebe uma requisição no /login ele vai chamar as duas primeiras linhas do metodo login
         return userRepository.findUserByEmail(username).orElseThrow(() -> new UsernameNotFoundException(username));
     }
 }
